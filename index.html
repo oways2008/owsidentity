@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWS Agency — Brand Identity</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --white: #F5F2EC;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6B2A;
+    --slate: #1A1A1F;
+    --muted: #6B6B6B;
+  }
+
+*{ margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(--black);
+color: var(--white);
+font-family:  sans-serif;
+overflow-x: hidden;
+}
+
+/* ── SECTION LABELS ── */
+.section-label {
+font-family: "IBM Plex Mono", monospace;
+font-size: 11px;
+letter-spacing: 4px;
+color: var(--gold);
+text-transform: uppercase;
+margin-bottom: 32px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.section-label::before {
+content: "";
+width: 30px; height: 1px;
+background: var(--gold);
+}
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 80px 60px;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: "";
+position: absolute;
+top: -200px; right: -200px;
+width: 600px; height: 600px;
+background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.hero-grid {
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+background-size: 60px 60px;
+pointer-events: none;
+}
+
+.hero-tag {
+font-family: "IBM Plex Mono", monospace;
+font-size: 12px;
+letter-spacing: 5px;
+color: var(–-gold);
+text-transform: uppercase;
+margin-bottom: 24px;
+animation: forwards 0.8s ease both;
+}
+
+.hero-logo {
+font-family: "Bebas Neue", sans-serif;
+font-size: clamp(90px, 18vw, 220px);
+line-height: 0.85;
+letter-spacing: -2px;
+color: var(–-white);
+position: relative;
+animation: forwards 0.8s 0.1s ease both;
+}
+
+.hero-logo span {
+color: var(–-gold);
+}
+
+.hero-sub {
+font-family:"Syne", sans-serif;
+font-size: clamp(14px, 2vw, 18px);
+font-weight: 400;
+color: var(–-muted);
+margin-top: 32px;
+letter-spacing: 2px;
+text-transform: uppercase;
+animation: forwards 0.8s 0.2s ease both;
+}
+
+.hero-tagline {
+font-family: "Syne", sans-serif;
+font-size: clamp(16px, 2.5vw, 22px);
+font-weight: 700;
+color: var(–-white);
+margin-top: 40px;
+max-width: 500px;
+line-height: 1.5;
+animation: forwards 0.8s 0.3s ease both;
+}
+
+.hero-tagline em {
+color: var(–-gold);
+font-style: normal;
+}
+
+.hero-bottom {
+position: absolute;
+bottom: 40px; right: 60px;
+font-family: "IBM Plex Mono", monospace;
+font-size: 11px;
+color: var(--muted);
+letter-spacing: 2px;
+animation: forwards 0.8s 0.4s ease both;
+}
+
+/* ── SECTIONS ── */
+.section {
+padding: 100px 60px;
+border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.section-title {
+font-family: "Bebas Neue", sans-serif;
+font-size: clamp(36px, 6vw, 72px);
+letter-spacing: 2px;
+margin-bottom: 60px;
+color: var(--white);
+}
+
+/* ── LOGO VARIANTS ── */
+.logo-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 2px;
+}
+
+.logo-card {
+padding: 60px 40px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 24px;
+position: relative;
+overflow: hidden;
+min-height: 200px;
+transition: transform 0.3s ease;
+}
+.logo-card:hover { transform: scale(1.02); }
+
+.logo-card.dark { background: var(--slate); }
+.logo-card.light { background: var(–-white); }
+.logo-card.gold-bg { background: var(–-gold); }
+.logo-card.outline { background: transparent; border: 1px solid rgba(255,255,255,0.1); }
+
+.logo-main {
+font-family:"Bebas Neue", sans-serif;
+font-size: 64px;
+letter-spacing: 4px;
+line-height: 1;
+}
+.logo-main.on-light { color: var(–-black); }
+.logo-main.on-dark { color: var(–-white); }
+.logo-main.on-gold { color: var(–-black); }
+.logo-main .accent { color: var(–-gold); }
+.logo-main.on-light .accent { color: var(–-gold-dark); }
+.logo-main.on-gold .accent { color: var(–-white); }
+
+.logo-agency {
+font-family: "IBM Plex Mono", monospace;
+font-size: 11px;
+letter-spacing: 6px;
+text-transform: uppercase;
+}
+.logo-agency.on-light { color: var(--muted); }
+.logo-agency.on-dark { color: rgba(255,255,255,0.4); }
+.logo-agency.on-gold { color: rgba(0,0,0,0.5); }
+
+.card-name {
+position: absolute;
+bottom: 16px; left: 20px;
+font-family: "IBM Plex Mono", monospace;
+font-size: 10px;
+letter-spacing: 2px;
+opacity: 0.4;
+}
+.card-name.on-light { color: var(--black); }
+.card-name.on-dark { color: var(--white); }
+
+/* ── MONOGRAM ── */
+.monogram-row {
+display: flex;
+gap: 2px;
+flex-wrap: wrap;
+}
+
+.mono-box {
+width: 160px; height: 160px;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+}
+.mono-box.dark { background: var(--slate); }
+.mono-box.gold-bg { background: var(--gold); }
+.mono-box.border { border: 2px solid var(--gold); background: transparent; }
+
+.mono-letter {
+font-family: "Bebas Neue", sans-serif;
+font-size: 100px;
+line-height: 1;
+}
+.mono-letter.on-dark { color: var(–-white); }
+.mono-letter.on-gold { color: var(–-black); }
+.mono-letter.on-border { color: var(–-gold); }
+
+/* ── COLORS ── */
+.colors-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 2px;
+}
+
+.color-swatch {
+height: 200px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 20px;
+position: relative;
+overflow: hidden;
+transition:  0.3s;
+}
+.color-swatch:hover { transform: translateY(-4px); }
+
+.swatch-name {
+font-family: "Syne", sans-serif;
+font-weight: 700;
+font-size: 14px;
+letter-spacing: 1px;
+}
+.swatch-hex {
+font-family: "IBM Plex Mono", monospace;
+font-size: 11px;
+opacity: 0.6;
+margin-top: 4px;
+letter-spacing: 1px;
+}
+.swatch-role {
+font-family:"IBM Plex Mono", monospace;
+font-size: 10px;
+opacity: 0.5;
+margin-top: 2px;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+/* ── TYPOGRAPHY ── */
+.type-showcase {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+}
+
+.type-block {
+background: var(–-slate);
+padding: 48px 40px;
+}
+
+.type-specimen-large {
+font-family: "Bebas Neue", sans-serif;
+font-size: 72px;
+line-height: 1;
+color: var(–-white);
+letter-spacing: 2px;
+}
+.type-specimen-medium {
+font-family: "Syne", sans-serif;
+font-size: 24px;
+font-weight: 800;
+color: var(–-white);
+margin-top: 24px;
+}
+.type-specimen-body {
+font-family: "Syne", sans-serif;
+font-size: 15px;
+font-weight: 400;
+color: var(–-muted);
+margin-top: 16px;
+line-height: 1.7;
+}
+.type-meta {
+font-family: "IBM Plex Mono", monospace;
+font-size: 11px;
+color: var(–-gold);
+letter-spacing: 3px;
+text-transform: uppercase;
+margin-bottom: 16px;
+}
+
+/* ── SERVICES ── */
+.services-list {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 2px;
+}
+
+.service-item {
+background: var(–-slate);
+padding: 40px 32px;
+position: relative;
+overflow: hidden;
+transition: background 0.3s;
+cursor: default;
+}
+.service-item:hover { background: #1f1f26; }
+.service-item::before {
+content: "";
+position: absolute;
+top: 0; left: 0;
+width: 3px; height: 0;
+background: var(–-gold);
+transition:  0.4s ease;
+}
+.service-item:hover::before { height: 100%; }
+
+.service-num {
+font-family: "IBM Plex Mono", monospace;
+font-size: 11px;
+color: var(–-gold);
+letter-spacing: 3px;
+margin-bottom: 20px;
+}
+.service-title {
+font-family: "Syne", sans-serif;
+font-weight: 800;
+font-size: 18px;
+color: var(–-white);
+margin-bottom: 12px;
+letter-spacing: 0.5px;
+}
+.service-desc {
+font-family: "Syne", sans-serif;
+font-size: 13px;
+color: var(–-muted);
+line-height: 1.6;
+}
+
+/* ── TAGLINES ── */
+.taglines-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+}
+
+.tagline-card {
+background: var(–-slate);
+padding: 48px 40px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+transition: background 0.3s;
+}
+.tagline-card:hover { background: #1f1f26; }
+.tagline-card.featured { background: var(–-pgold); }
+
+.tagline-text {
+font-family: "Syne", sans-serif;
+font-size: clamp(20px, 3vw, 32px);
+font-weight: 800;
+color: var(–-white);
+line-height: 1.3;
+}
+.tagline-card.featured .tagline-text { color: var(–-black); }
+.tagline-lang {
+font-family: "IBM Plex Mono", monospace;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–-muted);
+text-transform: uppercase;
+}
+.tagline-card.featured .tagline-lang { color: rgba(0,0,0,0.4); }
+
+/* ── FOOTER ── */
+.footer {
+padding: 60px;
+border-top: 1px solid rgba(255,255,255,0.06);
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+}
+
+.footer-logo {
+font-family: "Bebas Neue", sans-serif;
+font-size: 36px;
+letter-spacing: 3px;
+color: var(–-white);
+}
+.footer-logo span { color: var(–-gold); }
+
+.footer-info {
+font-family: "IBM Plex Mono", monospace;
+font-size: 11px;
+color: var(–-muted);
+letter-spacing: 2px;
+text-align: right;
+line-height: 1.8;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+.hero, .section, .footer { padding: 60px 24px; }
+.type-showcase, .taglines-grid { grid-template-columns: 1fr; }
+.hero-bottom { right: 24px; }
+.footer { flex-direction: column; gap: 24px; text-align: center; }
+.footer-info { text-align: center; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ── HERO ── -->
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Brand Identity System — 2025</div>
+  <div class="hero-logo"><span>OWS</span><br>AGENCY</div>
+  <div class="hero-sub">Oways NourEddin · Digital Solutions</div>
+  <div class="hero-tagline">
+    Where <em>strategy</em> meets craft.<br>
+    Built for the world. Rooted in vision.
+  </div>
+  <div class="hero-bottom">OWS-BRAND-v1.0 &nbsp;·&nbsp; CONFIDENTIAL</div>
+</section>
+
+<!-- ── LOGO VARIANTS ── -->
+
+<section class="section">
+  <div class="section-label">01 — Logo Variants</div>
+  <div class="section-title">الشعار</div>
+  <div class="logo-grid">
+
+
+<div class="logo-card dark">
+  <div class="logo-main on-dark"><span class="accent">OWS</span></div>
+  <div class="logo-agency on-dark">AGENCY</div>
+  <div class="card-name on-dark">Primary / Dark</div>
+</div>
+
+<div class="logo-card light">
+  <div class="logo-main on-light"><span class="accent">OWS</span></div>
+  <div class="logo-agency on-light">AGENCY</div>
+  <div class="card-name on-light">Primary / Light</div>
+</div>
+
+<div class="logo-card gold-bg">
+  <div class="logo-main on-gold"><span class="accent">OWS</span></div>
+  <div class="logo-agency on-gold">AGENCY</div>
+  <div class="card-name on-light">Gold Edition</div>
+</div>
+
+<div class="logo-card outline">
+  <div class="logo-main on-dark" style="color:var(--gold);font-size:52px;letter-spacing:6px;">OWS AGENCY</div>
+  <div class="card-name on-dark">Horizontal / Outline</div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- ── MONOGRAM ── -->
+
+<section class="section">
+  <div class="section-label">02 — Monogram</div>
+  <div class="section-title">المونوجرام</div>
+  <div class="monogram-row">
+    <div class="mono-box dark">
+      <div class="mono-letter on-dark" style="color:var(--gold);">O</div>
+    </div>
+    <div class="mono-box gold-bg">
+      <div class="mono-letter on-gold">O</div>
+    </div>
+    <div class="mono-box border">
+      <div class="mono-letter on-border">O</div>
+    </div>
+    <div class="mono-box dark" style="width:320px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--white);letter-spacing:6px;">
+        <span style="color:var(--gold);">O</span>WS
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COLORS ── -->
+
+<section class="section">
+  <div class="section-label">03 — Color Palette</div>
+  <div class="section-title">الألوان</div>
+  <div class="colors-grid">
+
+
+<div class="color-swatch" style="background:#080808;">
+  <div class="swatch-name">Void Black</div>
+  <div class="swatch-hex">#080808</div>
+  <div class="swatch-role">Background</div>
+</div>
+
+<div class="color-swatch" style="background:#1A1A1F;">
+  <div class="swatch-name">Slate</div>
+  <div class="swatch-hex">#1A1A1F</div>
+  <div class="swatch-role">Surface</div>
+</div>
+
+<div class="color-swatch" style="background:#C9A84C;">
+  <div class="swatch-name" style="color:#000;">Sovereign Gold</div>
+  <div class="swatch-hex" style="color:#000;">#C9A84C</div>
+  <div class="swatch-role" style="color:rgba(0,0,0,0.5);">Primary Accent</div>
+</div>
+
+<div class="color-swatch" style="background:#E8C97A;">
+  <div class="swatch-name" style="color:#000;">Gold Light</div>
+  <div class="swatch-hex" style="color:#000;">#E8C97A</div>
+  <div class="swatch-role" style="color:rgba(0,0,0,0.5);">Highlight</div>
+</div>
+
+<div class="color-swatch" style="background:#F5F2EC;">
+  <div class="swatch-name" style="color:#000;">Ivory White</div>
+  <div class="swatch-hex" style="color:#000;">#F5F2EC</div>
+  <div class="swatch-role" style="color:rgba(0,0,0,0.5);">Text / Foreground</div>
+</div>
+
+<div class="color-swatch" style="background:#6B6B6B;">
+  <div class="swatch-name">Muted</div>
+  <div class="swatch-hex">#6B6B6B</div>
+  <div class="swatch-role">Secondary Text</div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- ── TYPOGRAPHY ── -->
+
+<section class="section">
+  <div class="section-label">04 — Typography</div>
+  <div class="section-title">الخطوط</div>
+  <div class="type-showcase">
+
+
+<div class="type-block">
+  <div class="type-meta">Display — Bebas Neue</div>
+  <div class="type-specimen-large">OWS<br>AGENCY</div>
+</div>
+
+<div class="type-block">
+  <div class="type-meta">Body — Syne</div>
+  <div class="type-specimen-medium">Digital Solutions<br>That Scale.</div>
+  <div class="type-specimen-body">
+    We build brands, websites, and digital strategies that work across cultures and markets. From concept to launch — we deliver with precision.
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+
+<section class="section">
+  <div class="section-label">05 — Services</div>
+  <div class="section-title">الخدمات</div>
+  <div class="services-list">
+
+
+<div class="service-item">
+  <div class="service-num">01</div>
+  <div class="service-title">Web Development</div>
+  <div class="service-desc">تطوير مواقع وتطبيقات ويب احترافية بأحدث التقنيات</div>
+</div>
+
+<div class="service-item">
+  <div class="service-num">02</div>
+  <div class="service-title">Digital Marketing</div>
+  <div class="service-desc">استراتيجيات تسويق رقمي تصل للجمهور المستهدف عالمياً</div>
+</div>
+
+<div class="service-item">
+  <div class="service-num">03</div>
+  <div class="service-title">Graphic Design</div>
+  <div class="service-desc">تصميم هوية بصرية وجرافيك يعكس جوهر علامتك التجارية</div>
+</div>
+
+<div class="service-item">
+  <div class="service-num">04</div>
+  <div class="service-title">SEO & Content</div>
+  <div class="service-desc">تحسين محركات البحث وإدارة محتوى يبني حضوراً قوياً</div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- ── TAGLINES ── -->
+
+<section class="section">
+  <div class="section-label">06 — Brand Taglines</div>
+  <div class="section-title">الشعارات</div>
+  <div class="taglines-grid">
+
+
+<div class="tagline-card featured">
+  <div class="tagline-text">We Build.<br>You Grow.</div>
+  <div class="tagline-lang">EN — Primary</div>
+</div>
+
+<div class="tagline-card">
+  <div class="tagline-text">نبني. تنمو.</div>
+  <div class="tagline-lang">AR — Primary</div>
+</div>
+
+<div class="tagline-card">
+  <div class="tagline-text">Digital Solutions.<br>Real Results.</div>
+  <div class="tagline-lang">EN — Secondary</div>
+</div>
+
+<div class="tagline-card">
+  <div class="tagline-text">حلول رقمية.<br>نتائج حقيقية.</div>
+  <div class="tagline-lang">AR — Secondary</div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+
+<footer class="footer">
+  <div class="footer-logo"><span>OWS</span> AGENCY</div>
+  <div class="footer-info">
+    Oways NourEddin · Founder & Creative Director<br>
+    Brand Identity System · v1.0 · 2025<br>
+    Digital Solutions — Global Market
+  </div>
+</footer>
+
+</body>
+</html>
